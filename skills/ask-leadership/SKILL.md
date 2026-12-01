@@ -1,46 +1,49 @@
 ---
 name: ask-leadership
-description: Use whenever you are preparing to communicate with an exec, senior leader, VP, director, or anyone above his altitude — an exec update, status report, pitch, sign-off request, design review with leadership, or "how do I frame this for [senior person]." Applies the AAA framework (Altitude, Audience, Action) learned from a Google engineering director's internal workshop, to structure the communication and put the "so what" up top instead of building up to it. Trigger even if user doesn't name the framework — any request to prep, tighten, or structure an update for someone senior qualifies.
+description: Structure any communication aimed at someone more senior (exec update, status report, pitch, sign-off ask, leadership design review) using AAA (Altitude, Audience, Action). Use even when the framework isn't named, for any request to prep, tighten, or frame something for an exec, VP, or director.
 ---
 
 # AAA: Altitude, Audience, Action
 
-A framework for structuring communication with execs and senior leaders — learned from an internally-famous workshop run by an engineering director at Google in New York. Useful before any exec update, but also for status reports, pitches, sign-off asks, or design reviews with leadership.
+Execs filter for "is this important, and what do I need to do with it?" So the structure inverts: headline and ask first, evidence second, detail last. The framework comes from an internal workshop run by a Google engineering director.
 
-## The three "aha" moments (worth surfacing to the user if he's new to this or teaching it to someone else)
+Three facts drive it (surface them when the user is new to this):
 
-1. **They're not thinking about your thing.** An IC spends most of their mindshare on one problem. The exec spends a sliver of theirs — this is one of 20 topics they're dropped into today, between hundreds of Slack messages.
-2. **Execs don't hate detail — they want the *right* detail.** You and they operate at different altitudes; both matter. Your job is to meet them at theirs and bring them into exactly the evidence they need — not more, not less.
-3. **Structure usually needs to invert.** Most people build up: context → what I did → more detail → conclusion. Execs are filtering for "is this important, and what do I need to do with it?" — so that goes first, not last.
+1. **Your topic is one of 20 they are dropped into today.** An IC lives inside one problem; an exec gets a sliver of attention for it.
+2. **Execs want the *right* detail, not less detail.** Meet them at their altitude, then bring them down into exactly the evidence the decision needs.
+3. **Most people build up** (context, what I did, detail, conclusion). Invert it.
 
-## How to use this
+## Gather Audience and Action first
 
-The three As aren't strictly sequential — expect to go back and forth. But **Altitude depends on nailing Audience and Action first**, so gather those before locking the framing. Ask Eric (adapt based on what they've already told you in the conversation — don't re-ask what you already know):
+Altitude depends on both, so settle them before framing. Skip anything the user already told you.
 
 **Audience**
-- Who specifically is this for, and which of their priorities/metrics does this connect to?
-- How much context do they already have on this area? What's the smallest amount they'd need to get it fast?
-- Do they have known pushbacks, pet topics, or things they always ask about?
-- What do they need to make a fast decision — how much data, whose point of view do they trust?
-- What's their meeting style (slides vs. no slides, pre-read expected, etc.)?
+- Who exactly is this for, and which of their priorities or metrics does it touch?
+- How much context do they already have? What is the least they need to get it fast?
+- What pushbacks, pet topics, or recurring questions do they have?
+- What do they need to decide fast, and whose view do they trust?
+- What is their meeting style (slides, pre-read, neither)?
 
 **Action**
-- What does the user need to be true when this meeting/message ends?
-- What specific action do they need from this person — a decision, a resource, a sign-off, or just informed alignment? (Even for alignment, they'll want to know "what do you need from me?")
+- What must be true when the meeting or message ends?
+- What do you need from them: a decision, a resource, a sign-off, or informed alignment? (Even for alignment, they will ask "what do you need from me?")
 
-**Altitude**
-- What's the single most important thing to land, said in 30 seconds?
-- If they respond "so what, what does this mean?" — what's the answer?
-- What are the 2-3 strongest points, each with its best piece of evidence?
-- What's the detail that can live one layer down (an appendix, a linked doc) rather than up top?
-- If the meeting got cut to 5 minutes, what's the one thing that has to survive?
+## Then set Altitude
 
-## Producing the output
+- The one thing to land, in 30 seconds.
+- The answer to "so what?"
+- The 2-3 strongest points, each with its best evidence.
+- What drops one layer down (appendix, linked doc).
+- The one thing that survives if the meeting is cut to 5 minutes.
 
-Once you have enough on Audience and Action, draft the update inverted — headline/ask first, then the 2-3 supporting points with evidence, then detail available on request. Keep it short enough to say out loud in under a minute before anyone asks a follow-up. Flag anything you're inferring rather than something the user told you, so they can correct it.
+## Draft
 
-Don't force all of this into a rigid template — the point is the thinking, not the format. A short Slack update and a board-level pitch both use AAA, but look nothing alike.
+Write it inverted: headline and ask, then 2-3 supporting points with evidence, then detail on request. Short enough to say aloud in under a minute before any follow-up. Mark anything you inferred rather than were told, so the user can correct it.
 
-## One caveat worth keeping in the output when relevant
+Done when a senior reader could answer "what is this, and what do you want from me?" from the first two lines alone.
 
-Altitude isn't "stay high-level the whole time." Good leaders can and do drop into execution detail; that's part of why they're effective. they often knows more than the exec about the specific problem — AAA is about meeting them where they are, not deferring to them.
+Match the format to the moment: a Slack update and a board pitch both use AAA and look nothing alike.
+
+## Altitude is not "stay high-level"
+
+Good leaders drop into execution detail when it matters, and the user often knows the specific problem better than the exec does. Meet the exec where they are; don't defer to them.
