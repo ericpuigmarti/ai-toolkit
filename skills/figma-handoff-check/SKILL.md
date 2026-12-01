@@ -40,6 +40,8 @@ Don't descend into component instances, and don't count an instance's own paddin
  
 ## The checks
  
+Run checks 1-7 over every top-level screen in scope. The check is done when each screen has been through each check, or the report says why a check was skipped (for example, desktop only skips responsive variants).
+ 
 Each finding gets a severity:
  
 - **Blocker**: will produce wrong or messy code, or will mislead developers. Examples: detached component, hardcoded color, primitive token where a semantic one exists, screen name that contradicts its content.
@@ -91,74 +93,10 @@ List top-level frames on the same page that sit next to the scanned section but 
  
 Write a plain-language summary of what's in the handoff: screens and states covered, new or changed components, and anything needing a developer decision. Compare against the previous report if there is one; otherwise say this is the baseline. Keep it readable in under a minute.
  
-## Read-only scan script (for `use_figma`)
- 
-Adapt as needed. Switch to the right page first, scan only the scoped node, and return aggregated results so large files don't flood context. Run a second, targeted script when you need detail, such as spacing values by layer name.
- 
-```js
-const page = await figma.getNodeByIdAsync(PAGE_ID);
-await figma.setCurrentPageAsync(page);
-const root = await figma.getNodeByIdAsync(SECTION_ID);
-const SKIP = /^(Annotation Header|Sticky Note|Dev annotation)$/;
-const DEFAULT_NAME = /^(Frame|Group|Rectangle|Ellipse|Vector|Line)\s*\d+$/i;
-const GENERIC_NAME = /^(Image frame|Container|Content|Wrapper)$/i;
-const hex = c => '#' + [c.r,c.g,c.b].map(v => Math.round(v*255).toString(16).padStart(2,'0')).join('');
-const out = { screens: [], defaultNames: [], genericNames: 0, hardcodedFills: {}, boundColl: {}, spacing: {}, text: {}, detached: [], localComponents: {}, scanned: 0 };
-const vc = {}, cc = {};
-async function coll(id) {
-  if (vc[id]) return vc[id];
-  const v = await figma.variables.getVariableByIdAsync(id);
-  if (!v) return (vc[id] = { token: '?', collection: '?' });
-  if (!cc[v.variableCollectionId]) { const c = await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId); cc[v.variableCollectionId] = c ? c.name : '?'; }
-  return (vc[id] = { token: v.name, collection: cc[v.variableCollectionId] });
-}
-const screenOf = n => { let p = n; while (p.parent && p.parent.id !== root.id) p = p.parent; return p.name; };
-async function walk(n) {
-  if (SKIP.test(n.name) || (n.type === 'VECTOR' && n.name.includes('-->'))) return;
-  if (n.type === 'INSTANCE') {               // count it, never descend or read its own props
-    const mc = await n.getMainComponentAsync();
-    if (mc && !mc.remote) { const k = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name; (out.localComponents[k] ||= { count: 0, sample: n.id }).count++; }
-    return;
-  }
-  out.scanned++;
-  const t = n.type;
-  if (n.parent && n.parent.id === root.id && t === 'FRAME') out.screens.push({ id: n.id, name: n.name });
-  if (['FRAME','GROUP','COMPONENT'].includes(t)) {
-    if (DEFAULT_NAME.test(n.name.trim()) && 'children' in n && n.children.length) out.defaultNames.push({ id: n.id, name: n.name, screen: screenOf(n), children: n.children.slice(0, 4).map(c => c.name) });
-    else if (GENERIC_NAME.test(n.name.trim())) out.genericNames++;
-  }
-  if ('fills' in n && Array.isArray(n.fills)) {
-    const bound = (n.boundVariables && n.boundVariables.fills) || [];
-    n.fills.forEach((f, i) => {
-      if (f.visible === false || f.type !== 'SOLID' || bound[i] || n.fillStyleId) return;
-      const k = hex(f.color); (out.hardcodedFills[k] ||= { count: 0, samples: [] }).count++;
-      if (out.hardcodedFills[k].samples.length < 4) out.hardcodedFills[k].samples.push({ id: n.id, name: n.name, screen: screenOf(n) });
-    });
-    for (const b of bound) if (b) { const info = await coll(b.id); const k = info.collection + ' :: ' + info.token; (out.boundColl[k] ||= 0); out.boundColl[k]++; }
-  }
-  if (n.layoutMode && n.layoutMode !== 'NONE') {
-    const bv = n.boundVariables || {};
-    for (const p of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[p] > 0 && !bv[p]) {
-      const k = (p === 'itemSpacing' ? 'gap ' : 'padding ') + n[p];
-      (out.spacing[k] ||= { count: 0, layers: [] }).count++;
-      if (out.spacing[k].layers.length < 4 && !out.spacing[k].layers.includes(n.name)) out.spacing[k].layers.push(n.name);
-    }
-  }
-  if (t === 'TEXT') {
-    const sid = n.textStyleId; let issue = null;
-    if (sid === figma.mixed) issue = 'mixed styles';
-    else if (!sid) issue = 'no text style';
-    else { const s = await figma.getStyleByIdAsync(sid); if (s && !s.remote) issue = 'local style: ' + s.name; }
-    if (issue) { (out.text[issue] ||= { count: 0, samples: [] }).count++; if (out.text[issue].samples.length < 3) out.text[issue].samples.push({ id: n.id, chars: n.characters.slice(0, 40), screen: screenOf(n) }); }
-  }
-  if (t === 'FRAME' && n.detachedInfo) out.detached.push({ id: n.id, name: n.name, screen: screenOf(n) });
-  if ('children' in n) for (const c of n.children) await walk(c);
-}
-await walk(root);
-return out;
-```
- 
-Text placed directly in the section, not inside a screen, is usually an annotation label. Check the `screen` value in the samples before reporting it.
+## Scan script
+
+For the `use_figma` scan, read [references/scan-script.md](references/scan-script.md): a read-only script to adapt (switch to the right page, scan only the scoped node, return aggregated results).
+
  
 ## Report
  
@@ -173,9 +111,8 @@ Present the report as a page the designer can review, such as an HTML artifact o
 Write in plain language without jargon. Lead with what to fix. Don't present a count as final until a second, targeted pass has confirmed it.
  
 ## Boundaries
- 
-- Don't modify the file. If the user asks for fixes, list exactly what would change and get a clear yes first. Renames are low risk; token swaps and component relinks change the design and need a visual check afterwards.
-- Don't flag every layer in an icon, illustration or annotation.
-- Don't invent tokens, breakpoints or naming rules. Ask, then suggest recording the answer in the context file.
-- Don't scan the whole document when a page or section was given.
- 
+
+- Keep the file untouched. If the user asks for fixes, list exactly what would change and get a clear yes first. Renames are low risk; token swaps and component relinks change the design and need a visual check afterwards.
+- Flag layers that carry meaning to a developer; leave icon, illustration, and annotation internals alone.
+- Take tokens, breakpoints, and naming rules from the context file or the user, then suggest recording the answer in the context file.
+- Scan the page or section the user gave.
