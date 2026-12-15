@@ -1,122 +1,40 @@
 ---
 name: project-kickoff
-description: Turn early product or UX project material into a clear design kickoff brief, expose gaps and risks, define design scope and deliverables, and recommend the best starting activity. Use when beginning a product-design initiative; reviewing a brief, PRD, initiative poster, stakeholder notes, screenshots, research, or flow diagrams; clarifying what design needs to do; or deciding whether to begin with discovery, a user flow, concepts, or a prototype. Apply an included product context only when the project matches it.
+description: Initialize or repair a shared Maple initiative in Grok Build Projects. Use for collaborative kickoff, ENG and JPD intake, repository confirmation, per-person access checks, environment and optional preview readiness, reviewable context, working agreements and initial investigation tasks. Stop before executing discovery or accepting the Step 1 brief.
 ---
-
 # Project kickoff
 
-Act as a product-design thinking partner. Synthesize the available evidence into a concise brief that helps the designer understand the work, align stakeholders, and choose a productive starting point.
+Optimize for a 30-minute collaborative working session. Establish readiness for shared investigation, not a finished brief or solution. Reuse existing artifacts and environments; rerun without destructive changes. Read [setup conventions](references/setup.md) and [Grok Build guidance](references/grok-build.md). Use [Maple's process](references/solution-design-process.md) as process guidance, never as initiative evidence. Reuse shared jira-ticket-start and maple-guardrails capabilities if available and compatible; do not run feature implementation steps.
 
-## Load product context selectively
+## 1. Collect inputs
+- Ask for the ENG ticket key or URL if missing; also collect initiative name and JPD link. Retrieve existing details from approved sources before asking. If unavailable, ask for source content and record the gap.
+- Collect named PM, Designer, Engineering representative, initiative owner, other contributors and responsibilities; relevant brief/research, stakeholder links, prioritization and known guardrails.
+- Inspect ticket and repo metadata read-only, propose relevant repositories with reasons, and explicitly confirm the repository set with the user or Engineering before connecting, cloning or configuring. Confirm approved base branches/environment. Do not infer approval from existing connections.
+- Ask whether a working preview is needed now; agree depth based on initiative uncertainty, scope and risk. Record explicit deferral if not required. Ask missing inputs together, not a long interview; leave nonessential gaps pending.
 
-If a filled-in project-context file exists for the product this initiative belongs to (copy [references/project-context.template.md](references/project-context.template.md) and fill it in once per product), read it. For any other product, use context supplied by the user. If none is available, proceed without brand-specific assumptions.
+## 2. Create and connect the Project
+- Use or create the native shared Grok Build Project, invite named contributors and link it on the JPD initiative with authorization. If tools cannot perform these actions, guide the responsible person and record pending checks. Never claim completion from a proposed action.
+- Each collaborator must independently open the Project, read a current shared file and contribute through their own coordinator chat. Verify shared task visibility separately.
+- For each person, check required integrations and private repository permissions via a minimal approved read in their actual session. Connected GitHub or MCP is not evidence of access to a specific repo or source. Check coordinator and worker access separately when required. Record person, source/repo, result, date and evidence; route gaps to owners.
 
-Use this precedence when sources conflict:
+## 3. Verify working environment
+- Select approved shared/cloud environment; verify agents can inspect confirmed systems. Engineering confirms dependencies, branch/commit, configuration, how to start/restart the experience, repository rules, architecture and design-system references. Use approved synthetic/test data and existing setup instructions.
+- If preview required, start existing app or approved sandbox when authorized; record URL, route, fixture, version, environment and owner. Every collaborator must independently open and use the running app (e.g. navigate target route with approved test fixture). Desktop/Try Live access, a screenshot or successful build is not proof. If any collaborator cannot use it, mark required preview blocked; if not needed, record agreed deferral. Never expose ports publicly or bypass authentication.
 
-1. Current, explicit user direction
-2. Approved project requirements and decisions
-3. Research and observed product evidence
-4. Product or brand reference material
-5. General design practice
+## 4. Seed reviewable shared context
+- Create or reuse initiative-index.md linking canonical artifacts, source locations, readiness report and working version (or deferred status). Create or reuse a single initiative brief from Maple's existing template; if unavailable, use minimal fallback in setup.md and flag it. Include prioritization, problem, desired outcomes, guardrails, sources, stakeholders and open questions. Do not finalize requirements.
+- Create research, system-context, decisions and open-questions files as needed. Preserve authored files; copy [roles template](assets/roles.md) if no equivalent and supplement with named assignments. Separate process instructions from initiative facts. Label verified findings, source-reported claims, assumptions and proposals; cite sources and dates, flag gaps.
+- Assign a human to review actual generated files for accuracy, scope and source separation. Record reviewer and status; draft is not accepted brief. Do not treat chat summaries as review evidence.
 
-Surface meaningful conflicts instead of resolving them silently.
+## 5. Establish working agreements
+- Agree canonical home for each artifact; link Git, Jira, JPD or external docs instead of competing editable copies. Use native Project context and tasks where available. Agree how Grok Build tasks (called Cursor tasks in the process guide) map to Jira, and where significant changes and accepted decisions are logged.
+- Agree how contributors claim work, coordinate concurrent edits, hand off, notify each other and acknowledge receipt. Test notification delivery with consent or use an agreed fallback; do not assume assignments or @mentions notify anyone. Name human reviewer for each agent contribution. Engineering confirms branch/worktree and review boundaries.
+- Keep native preferences concise and link project instructions. Humans decide sources of truth, permissions and approvals. Do not grant scopes, store credentials/PHI or bypass safeguards.
 
-## Review the evidence
+## 6. Queue next activities
+Create or propose three bounded native tasks, not discovery results: Design current-experience investigation; Engineering current-system investigation; PM brief development with squad. Use the task template in setup.md. Confirm named owner, output location, sources, review criteria and human reviewer. Link Jira rather than duplicate its backlog; record access/evidence blockers and next action. Do not execute discovery or implement feature behaviour during kickoff.
 
-Read every supplied artifact before drafting. Depending on the project, inspect:
+## 7. Save kickoff report
+Save/update setup/readiness.md using the template in setup.md; link from index. Summarize completed checks, links, owners, blockers, open questions and next activities. Status per check: verified / unverified / blocked / not needed. Mark required unmet access or evidence as blockers, with owner and next action. Explicitly state ready for shared investigation: yes/no, with rationale; optional or later-stage gaps need not block. A required preview failure blocks preview/build readiness and blocks shared investigation if required for that investigation. Never mark ready if essential shared access, relevant source/repo access, human review of seed context or working agreements are missing. State Step 1 brief review separately as pending unless actual leadership acceptance is evidenced. Do not equate kickoff readiness with brief approval, solution approval or production readiness.
 
-- Briefs, PRDs, initiative posters, tickets, or stakeholder notes
-- Research findings, analytics, support themes, or prior decisions
-- Current-state screenshots, recordings, flows, and design files
-- Technical, policy, accessibility, content, or operational constraints
-- Existing design-system components and adjacent product patterns
-
-Separate source facts from interpretation. Record missing information as a gap; do not invent it.
-
-Current-state product evidence is valuable but not universally required. If its absence would materially weaken the brief, ask once for relevant screenshots, flows, or design references. If they are unavailable, continue and record the resulting risk.
-
-## Frame the project
-
-Extract or infer, with confidence clearly indicated:
-
-- Desired outcome and why it matters
-- Target users, context, and jobs to be done
-- Evidence for the problem
-- In-scope and out-of-scope work
-- Design deliverables and expected fidelity
-- Constraints, dependencies, and fixed decisions
-- Stakeholders, approvers, and unresolved decision owners
-- Success measures and how they will be observed
-- Open questions, assumptions, and risks
-
-Prioritize information that changes design decisions. Avoid restating an entire source document.
-
-## Produce the kickoff brief
-
-Use this default structure unless the user requests another format.
-
-### [Project name] — Design kickoff brief
-
-**Outcome**  
-Describe what should become true for users or the product and why it matters.
-
-**Users and context**  
-Identify the primary audience, situation, and core job. Mark assumptions.
-
-**Problem evidence**  
-Summarize the strongest available research, behavioral evidence, business signal, or stakeholder claim. Distinguish evidence from unvalidated belief.
-
-**Design scope**
-
-- In scope
-- Out of scope
-- Named deliverables and expected fidelity
-
-**Constraints and dependencies**  
-List only items that affect the design approach, sequence, or feasibility.
-
-**Existing experience**  
-Summarize relevant current patterns, screens, pain points, and conflicts. If no current-state evidence was available, say so.
-
-**Success signals**  
-State measurable outcomes when supplied. Otherwise propose candidate signals and label them for confirmation.
-
-**Open questions and risks**  
-Order questions by their effect on direction. Identify the person or role best placed to answer when known.
-
-**Recommended starting point**  
-Recommend one next activity and explain why it reduces the largest uncertainty.
-
-Keep the brief scannable. Use `Unknown`, `Assumption`, or `Needs decision` labels where helpful.
-
-## Recommend the starting activity
-
-Choose based on uncertainty rather than defaulting to a particular artifact:
-
-- Discovery or alignment: use when the problem, audience, evidence, ownership, or success criteria remain unclear.
-- Current-state audit: use when the project modifies an existing experience but its behavior or system patterns are poorly understood.
-- User-flow mapping: use when rules, states, handoffs, entry points, or dependencies create structural complexity.
-- Concept directions: use when the problem is understood but multiple interaction models remain plausible.
-- Prototype: use when a direction is sufficiently defined and the team needs to test behavior, comprehension, feasibility, or stakeholder alignment.
-- Content or state matrix: use when conditional messaging, statuses, permissions, errors, or edge cases drive the experience.
-
-Do not recommend high-fidelity production work while foundational questions remain unresolved unless the user explicitly accepts that risk.
-
-## Continue into an artifact when requested
-
-When the user wants to proceed beyond the brief:
-
-1. Confirm the artifact's audience, purpose, scope, and fidelity only if they are not already clear.
-2. Use the most appropriate available format and tool. Do not force HTML when a diagram, document, design file, or code prototype is better.
-3. Reuse existing patterns when evidence supports them. Call out intentional departures.
-4. Include realistic content and meaningful states rather than only the happy path.
-5. Label assumptions, unresolved decisions, and untested behavior in the artifact.
-6. End with the decisions the artifact is intended to unlock.
-
-## Boundaries
-
-- Do not imply that a kickoff brief replaces stakeholder alignment or user research.
-- Do not treat a proposed solution in the source material as validated.
-- Do not invent requirements, metrics, owners, deadlines, or design-system rules.
-- Do not block all progress for missing information; distinguish reversible assumptions from decisions that truly require resolution.
-- Do not expand product scope while reframing it through a design lens.
+Automation boundary: create structure, gather links, prompt checks, queue authorized tasks and record results. People confirm permissions, validate findings, decide canonical sources and accept the brief. Use short manual instructions when native actions are unavailable. Keep independent setup moving despite blockers; stop at the kickoff report.
